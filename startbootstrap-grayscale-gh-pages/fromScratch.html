@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Scratch</title>
+    <link rel="stylesheet" href="css/fromScratch.css">
+</head>
+<body>
+    <main class="content">
+        <div class="intro">
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="./aiApp.html">Garden Grubs Game</a>
+                <a href="./index.html">Professional Resume</a>
+            </nav>
+        </div>
+
+        <div class="project-content">
+            <h1>Things I Like:</h1>
+            <ul>
+                <li>Creating things::
+                    <ol>
+                        <li><a href="#youtube-iframe">My brother and I singing</a></li>
+                        <li>Making projects on Scratch. Here, check out one of my <a id="scratch-iframe-link" href="#scratch-iframe">Scratch projects</a></li>
+                    </ol>
+                </li>
+                <li>Space! (<a href="#img">this is a picture I like</a>)</li>
+                <li>Taking cool pictures. (as seen on the <a href="./index.html">resume</a> page)</li>
+            </ul>
+        </div>
+
+        <div class="video-section">
+            <h2>Video</h2>
+            <iframe id="youtube-iframe" class="responsive-iframe" src="https://www.youtube.com/embed/TAHb1sGffpk?si=HM7A6PV8v1nv-mxI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <div class="showcase-grid">
+            <div class="scratch-section">
+                <h2>Scratch Project</h2>
+                <iframe id="scratch-iframe" class="responsive-iframe scratch-iframe" src="https://scratch.mit.edu/projects/1447951371/embed" allowtransparency="true" title="Scratch project" frameborder="0" scrolling="no" allowfullscreen></iframe>
+            </div>
+
+            <div class="tableau-section">
+                <h2>Tableau Dashboard</h2>
+                <div class="tableauViewport" id="tableau-viewport">
+                    <div class="tableauPlaceholder" id="viz1796699658138">
+                        <noscript><a href="#"><img alt="Overview" src="https://public.tableau.com/static/images/Sn/SnowSportsRentalOperationsOverview/Overview/1_rss.png"></a></noscript>
+                        <object class="tableauViz" width="1600" height="1027" style="display:none;">
+                            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+                            <param name="embed_code_version" value="3">
+                            <param name="site_root" value="">
+                            <param name="name" value="SnowSportsRentalOperationsOverview/Overview">
+                            <param name="tabs" value="no">
+                            <param name="toolbar" value="yes">
+                            <param name="static_image" value="https://public.tableau.com/static/images/Sn/SnowSportsRentalOperationsOverview/Overview/1.png">
+                            <param name="animate_transition" value="yes">
+                            <param name="display_static_image" value="yes">
+                            <param name="display_spinner" value="yes">
+                            <param name="display_overlay" value="yes">
+                            <param name="display_count" value="yes">
+                            <param name="language" value="en-US">
+                        </object>
+                    </div>
+                </div>
+                <script>
+                    const tableauBaseWidth = 1600;
+                    const tableauBaseHeight = 1027;
+                    const tableauViewport = document.getElementById('tableau-viewport');
+                    const tableauPlaceholder = document.getElementById('viz1796699658138');
+                    const tableauViz = tableauPlaceholder.querySelector('object');
+                    tableauPlaceholder.style.width = `${tableauBaseWidth}px`;
+                    tableauPlaceholder.style.height = `${tableauBaseHeight}px`;
+
+                    function fitTableauToContent() {
+                        const scale = tableauViewport.clientWidth / tableauBaseWidth;
+                        tableauPlaceholder.style.transform = `scale(${scale})`;
+                        tableauViewport.style.height = `${tableauBaseHeight * scale}px`;
+                    }
+
+                    new ResizeObserver(fitTableauToContent).observe(tableauViewport);
+                    fitTableauToContent();
+
+                    const tableauScript = document.createElement('script');
+                    tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    tableauViz.parentNode.insertBefore(tableauScript, tableauViz);
+                </script>
+                <p class="tableau-help">The dashboard is scaled to fit this page. Use Tableau's Full Screen control to enlarge it.</p>
+            </div>
+        </div>
+        <img id="img" src="./assets/img/Nasa Space -GSFC_20171208_Archive_e002059~orig.jpg" alt="NASA space image" width="3545" height="3600">
+    </main>
+</body>
+</html>

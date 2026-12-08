@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#28231b">
+  <title>Garden Grubs — Garden Defense</title>
+  <link rel="stylesheet" href="css/aiApp.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Garden Grubs home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>GARDEN<span class="brand-accent">GRUBS</span></span>
+      </a>
+      <div class="topbar-label"><span class="live-dot"></span> SUNNY PATCH <span class="topbar-divider">·</span> BED 07</div>
+      <a class="from-scratch-button" href="fromScratch.html">FROM SCRATCH <span aria-hidden="true">↗</span></a>
+      <button class="help-button" id="help-button" type="button" aria-label="Open Garden Grubs field guide" aria-haspopup="dialog">?</button>
+      <button class="sound-button" id="sound-toggle" type="button" aria-pressed="false">SOUND <span>OFF</span></button>
+    </header>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <div class="help-panel">
+        <div class="help-heading">
+          <div><p class="eyebrow">FIELD GUIDE <span>·</span> GARDEN GRUBS</p><h2 id="help-title">Know your garden.</h2></div>
+          <button class="help-close" id="help-close" type="button" aria-label="Close field guide">×</button>
+        </div>
+        <p class="help-intro">Plant defenses to change pest routes, protect the seedling, and make the most of each garden visitor.</p>
+        <div class="help-content">
+          <section class="help-section help-section-wide">
+            <h3>Why are there so many trails?</h3>
+            <p>Each dashed color shows the route that pest type would take through the current garden. Different pests treat flowers and trees differently, so one planting can send them along different paths. Aphids detour to flowers (ladybugs first); mold ends at its nearest uninfected flower because it is consumed there. Trails update as you plant or remove defenses.</p>
+            <ul class="guide-trails" aria-label="Pest trail color key">
+              <li><i class="trail-swatch trail-beetle"></i><strong>Boring beetle</strong></li>
+              <li><i class="trail-swatch trail-mold"></i><strong>Garden mold</strong></li>
+              <li><i class="trail-swatch trail-moth"></i><strong>Moth</strong></li>
+              <li><i class="trail-swatch trail-aphid"></i><strong>Aphid</strong></li>
+              <li><i class="trail-swatch trail-caterpillar"></i><strong>Caterpillar</strong></li>
+              <li><i class="trail-swatch trail-termite"></i><strong>Termite</strong></li>
+            </ul>
+          </section>
+          <section class="help-section">
+            <h3>Meet the pests</h3>
+            <ul class="guide-creatures">
+              <li><span class="creature-icon creature-beetle" aria-hidden="true">◉</span><span><strong>Boring beetles</strong><small>Olive oval shells with a pale seam. Route around flowers, pass through trees, and chew on trees in their path.</small></span></li>
+              <li><span class="creature-icon creature-mold" aria-hidden="true">✺</span><span><strong>Garden mold</strong><small>Purple puffs with pale spots. Seek an uninfected flower, add one mold level, then disappear. Infected flowers are undermined, spread mold to neighbors, and spawn mold pests.</small></span></li>
+              <li><span class="creature-icon creature-moth" aria-hidden="true">❋</span><span><strong>Moths</strong><small>Pale-bodied flyers with lilac wings. Fly over flowers, but apple trees block their way.</small></span></li>
+              <li><span class="creature-icon creature-aphid" aria-hidden="true">•</span><span><strong>Aphids</strong><small>Tiny bright-green dots. Swarm in numbers and attack ladybugs first; otherwise stop to eat flowers until destroyed. Each bite restores 2 HP. Marigolds and roses attract them.</small></span></li>
+              <li><span class="creature-icon creature-caterpillar" aria-hidden="true">●</span><span><strong>Caterpillars</strong><small>Chunky green segments with a yellow eye. Slow, tough crawlers that take the long way around plants.</small></span></li>
+              <li><span class="creature-icon creature-termite" aria-hidden="true">▦</span><span><strong>Termites</strong><small>Tan, segmented bodies with long antennae. Like beetles, they pass through and damage trees; tree damage doesn't heal, and enough bites can destroy a tree.</small></span></li>
+            </ul>
+          </section>
+          <section class="help-section">
+            <h3>Plants &amp; garden helpers</h3>
+            <p><strong>Marigold</strong> is balanced and attracts ladybugs; <strong>Bluebell</strong> fires quickly; <strong>Rosebush</strong> hits hard; <strong>Lavender</strong> reaches far; <strong>Apple Trees</strong> block many pests and can be destroyed by borers. Flowers shoot pests in range.</p>
+            <p><strong>Ladybugs</strong> attack aphids and may be scared off by a large swarm. <strong>Birds</strong> snatch juicy pests (especially the least-injured caterpillars) but leave mold alone. <strong>Wasps</strong> lay eggs in pests; a hatching wasp destroys its host. <strong>Worms</strong> leave fertile soil for a short time, helping some plants and slowing others.</p>
+            <p><strong>Sunshowers</strong> give +20 sunshine. <strong>Rain</strong> boosts flower fire rate and restores 1 seedling HP every 3 seconds; it is the only seedling healing in this patch. <strong>Wind</strong> speeds pests up, while <strong>gray skies</strong> slow flower attacks.</p>
+          </section>
+          <section class="help-section help-section-wide">
+            <h3>Waves, mold &amp; controls</h3>
+            <p>Choose a plant, then click an empty soil tile. Pests that reach the seedling lower its HP; lose all 10 and the garden is over. Send pests packing to earn sunshine for more plants.</p>
+            <p>Each mold touch adds one infection level; three touches infect the flower. Every 10 seconds without another touch removes one level. Infected plants are undermined, spread mold, and must be clicked and removed completely; removal returns only half the plant's cost.</p>
+            <p>Waves arrive automatically every 25 seconds. You can manually start the next wave after 10 seconds, or turn on <strong>Auto-start</strong> to launch it as soon as that 10-second minimum passes. The toggle stays on for the next garden too.</p>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="game-layout" aria-label="Tower defense game">
+      <section class="battle-panel">
+        <div class="battle-heading">
+          <div>
+            <p class="eyebrow">GARDEN WATCH <span>·</span> SPRING SEASON</p>
+            <h1>Guard the <span>garden.</span></h1>
+          </div>
+          <div class="wave-chip"><span class="wave-chip-dot"></span><span id="wave-label">GARDEN AT REST</span></div>
+        </div>
+
+        <div class="board-frame">
+          <div class="board-topline">
+            <span>GARDEN BED <span class="map-coordinates">/ 20 × 12</span></span>
+            <span class="board-hint" id="board-hint">CHOOSE A GARDEN DEFENSE</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="game-canvas" aria-label="Garden game field. Select a plant defense, then click an empty tile to plant it."></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-icon">✿</div>
+              <p class="eyebrow">YOUR GARDEN NEEDS A GUARD</p>
+              <h2>Grow your defenses.</h2>
+              <p>Choose from a patch of flowers and trees, each with a different way to defend your garden.</p>
+              <button class="primary-button overlay-button" id="overlay-build" type="button">CHOOSE A DEFENSE <span>↗</span></button>
+            </div>
+          </div>
+          <div class="board-legend">
+            <span><i class="legend-dot route-dot"></i> COLOR-CODED PEST TRAILS</span>
+            <span><i class="legend-dot tower-dot"></i> FLOWER / TREE</span>
+            <span class="legend-tip">EACH COLOR SHOWS A DIFFERENT ROUTE</span>
+          </div>
+        </div>
+
+        <div class="bottom-controls">
+          <div class="objective">
+            <span class="objective-icon">❀</span>
+            <div><strong>Protect the seedling</strong><small>Keep pests out of the garden.</small></div>
+          </div>
+          <div class="wave-controls">
+            <label class="auto-start-toggle" for="auto-start-toggle">
+              <input id="auto-start-toggle" type="checkbox">
+              <span class="auto-start-switch" aria-hidden="true"></span>
+              <span class="auto-start-copy"><strong>Auto-start</strong><small>After 10 sec</small></span>
+            </label>
+            <button class="wave-button" id="wave-button" type="button"><span class="wave-play">▶</span><span id="wave-button-label">START WAVE 01</span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="stats-card">
+          <p class="eyebrow">GARDEN STATUS</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-label">SUNSHINE</span><strong class="credit-value"><span class="credit-symbol">☼</span><span id="credits">150</span></strong></div>
+            <div class="stat"><span class="stat-label">SEEDLING HP</span><strong class="health-value"><span id="health">10</span><small> / 10</small></strong></div>
+          </div>
+          <div class="integrity-track"><span id="integrity-bar"></span></div>
+          <div class="stat-footer"><span>SEEDLING VIGOR</span><span id="integrity-label">100%</span></div>
+        </div>
+
+        <div class="build-card">
+          <div class="section-title"><p class="eyebrow">PLANTING SHED</p><span class="build-count">05 PLANTS</span></div>
+          <div class="tower-list" id="tower-list" aria-label="Choose a garden defense">
+            <button class="tower-option selected" type="button" data-tower="marigold" aria-pressed="true">
+              <span class="tower-portrait" aria-hidden="true"><span>✿</span></span>
+              <span class="tower-copy"><strong>Marigold</strong><small>Balanced · all-rounder</small><span class="tower-stats">DMG <b>12</b> <i>·</i> RANGE <b>3.1</b></span></span>
+              <span class="tower-cost"><i>☼</i> 50</span>
+            </button>
+            <button class="tower-option" type="button" data-tower="bluebell" aria-pressed="false">
+              <span class="tower-portrait" aria-hidden="true"><span>❀</span></span>
+              <span class="tower-copy"><strong>Bluebell</strong><small>Quick bloom · rapid shots</small><span class="tower-stats">DMG <b>7</b> <i>·</i> RANGE <b>3.8</b></span></span>
+              <span class="tower-cost"><i>☼</i> 65</span>
+            </button>
+            <button class="tower-option" type="button" data-tower="rose" aria-pressed="false">
+              <span class="tower-portrait" aria-hidden="true"><span>✾</span></span>
+              <span class="tower-copy"><strong>Rosebush</strong><small>Thorn shot · heavy hit</small><span class="tower-stats">DMG <b>24</b> <i>·</i> RANGE <b>2.7</b></span></span>
+              <span class="tower-cost"><i>☼</i> 80</span>
+            </button>
+            <button class="tower-option" type="button" data-tower="lavender" aria-pressed="false">
+              <span class="tower-portrait" aria-hidden="true"><span>✽</span></span>
+              <span class="tower-copy"><strong>Lavender</strong><small>Far reach · steady aim</small><span class="tower-stats">DMG <b>17</b> <i>·</i> RANGE <b>4.7</b></span></span>
+              <span class="tower-cost"><i>☼</i> 75</span>
+            </button>
+            <button class="tower-option" type="button" data-tower="apple-tree" aria-pressed="false">
+              <span class="tower-portrait" aria-hidden="true"><span>♣</span></span>
+              <span class="tower-copy"><strong>Apple Tree</strong><small>Blocks many pests · borers can fell it</small><span class="tower-stats">DMG <b>9</b> <i>·</i> RANGE <b>3.6</b></span></span>
+              <span class="tower-cost"><i>☼</i> 95</span>
+            </button>
+          </div>
+          <button class="primary-button build-button" id="build-button" type="button"><span id="build-button-label">PLANT MARIGOLD</span><span>↗</span></button>
+          <p class="build-note" id="build-note">Select a patch of soil to plant.</p>
+          <p class="companion-note">Ladybugs favor marigolds &amp; roses. Worms help some roots and slow others. Click an infected flower to remove it for 50% salvage, then replant.</p>
+        </div>
+
+        <div class="intel-card">
+          <div class="section-title"><p class="eyebrow">PEST WATCH</p><span class="intel-status">● ACTIVE</span></div>
+          <div class="threat-line"><span class="threat-icon" id="threat-icon" aria-hidden="true">◉</span><span><strong id="threat-name">Boring beetles</strong><small id="threat-detail">Hungry little wood-chewers</small></span><b id="threat-count">—</b></div>
+          <div class="next-wave"><span>NEXT VISITORS</span><strong id="next-wave">8 BEETLES</strong></div>
+        </div>
+
+        <div class="event-card" id="event-card" aria-live="polite">
+          <span class="event-mark">✳</span>
+          <div><strong id="event-title">GARDEN TIP</strong><p id="event-message">Plant sentries to redirect pests. Keep a clear trail through the garden.</p></div>
+        </div>
+        <p class="sidebar-foot">DEFENSE NETWORK <span>ONLINE</span></p>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>GARDEN GRUBS <i>·</i> GROW A LITTLE, DEFEND A LOT</span><span>SPRING PATCH <b>1.0</b></span></footer>
+  </main>
+  <script src="js/aiApp.js"></script>
+</body>
+</html>
